@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=3.0, user-scalable=yes" />
+  <title>Para el amor de mi vida</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Fondo de partículas con física (cambia de estelar a rojo galáctico en pantalla 2) -->
+  <canvas id="particulasCanvas" aria-hidden="true"></canvas>
+
+  <!-- Ráfaga corta de corazones al entrar -->
+  <div id="corazonesRafaga" aria-hidden="true"></div>
+
+  <!-- PANTALLA 1 (misma base + iluminación y polvo estelar) -->
+  <section class="card pantalla-activa" id="pantalla1">
+    <div class="halo-portada" aria-hidden="true"></div>
+    <h1>para ti hermosa</h1>
+    <button id="btnEmpezar" type="button">empezar</button>
+  </section>
+
+  <!-- PANTALLA 2 (Galaxia 3D horizontal + corazón 3D gigante + órbita + zoom) -->
+  <section class="oculto" id="pantalla2">
+    <header class="barra-superior">
+      <button id="btnAudio" type="button">⏸ Pausar</button>
+      <button id="btnZoomMas" type="button">🔍 +</button>
+      <button id="btnZoomMenos" type="button">🔎 -</button>
+      <button id="btnResetVista" type="button">🎯 Centrar</button>
+      <button id="btnRazones" type="button">1 y 1000 razones para estar juntos</button>
+    </header>
+
+    <div class="escena-3d" id="escena3d">
+      <div class="camara-3d" id="camara3d">
+        <div class="orbita-3d" id="orbita3d">
+
+          <!-- Corazón 3D gigante en el centro -->
+          <div class="corazon-3d-wrap" id="corazon3d" aria-hidden="true">
+            <div class="corazon-3d-pivot">
+              <svg class="corazon-svg capa-1" viewBox="0 0 120 110">
+                <path d="M60 102 C20 74 4 48 12 25 C19 6 43 4 60 24 C77 4 101 6 108 25 C116 48 100 74 60 102 Z" />
+              </svg>
+              <svg class="corazon-svg capa-2" viewBox="0 0 120 110">
+                <path d="M60 102 C20 74 4 48 12 25 C19 6 43 4 60 24 C77 4 101 6 108 25 C116 48 100 74 60 102 Z" />
+              </svg>
+              <svg class="corazon-svg capa-3" viewBox="0 0 120 110">
+                <path d="M60 102 C20 74 4 48 12 25 C19 6 43 4 60 24 C77 4 101 6 108 25 C116 48 100 74 60 102 Z" />
+              </svg>
+              <svg class="corazon-svg capa-4" viewBox="0 0 120 110">
+                <path d="M60 102 C20 74 4 48 12 25 C19 6 43 4 60 24 C77 4 101 6 108 25 C116 48 100 74 60 102 Z" />
+              </svg>
+            </div>
+          </div>
+
+          <!-- 3 TEXTOS FLOTANTES -->
+          <div class="item-3d texto-3d" data-angulo="0" data-radio="310" data-y="-115">
+            esto es para ti querida
+          </div>
+          <div class="item-3d texto-3d" data-angulo="120" data-radio="310" data-y="10">
+            cada latido es tuyo
+          </div>
+          <div class="item-3d texto-3d" data-angulo="240" data-radio="310" data-y="115">
+            nuestro universo rojo
+          </div>
+
+          <!-- 7 IMÁGENES ORBITANDO -->
+          <div class="item-3d media-3d" data-angulo="25" data-radio="360" data-y="-45">
+            <img src="imagen1.jpg" alt="imagen 1" />
+          </div>
+          <div class="item-3d media-3d" data-angulo="75" data-radio="360" data-y="55">
+            <img src="imagen2.jpg" alt="imagen 2" />
+          </div>
+          <div class="item-3d media-3d" data-angulo="145" data-radio="360" data-y="-65">
+            <img src="foto2.jpg" alt="imagen 3" />
+          </div>
+          <div class="item-3d media-3d" data-angulo="195" data-radio="360" data-y="65">
+            <img src="foto4.jpg" alt="imagen 4" />
+          </div>
+          <div class="item-3d media-3d" data-angulo="265" data-radio="360" data-y="-35">
+            <img src="imagen5.jpg" alt="imagen 5" />
+          </div>
+          <div class="item-3d media-3d" data-angulo="310" data-radio="360" data-y="40">
+            <img src="imagen8.jpg" alt="imagen 6" />
+          </div>
+          <div class="item-3d media-3d" data-angulo="340" data-radio="360" data-y="-95">
+            <img src="foto5.jpg" alt="imagen 7" />
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APARTADO 2D: 1 y 1000 razones para estar juntos -->
+  <section class="oculto razones-2d" id="pantallaRazones">
+    <div class="razones-header">
+      <h2>1 y 1000 razones para estar juntos</h2>
+      <button id="btnRegresar" type="button">↩ Regresar a la galaxia</button>
+    </div>
+
+    <div class="razones-grid">
+      <div class="panel-2d">
+        <h3>🎵 Elegir canción</h3>
+        <div class="lista-canciones" id="listaCanciones">
+          <button type="button" class="track-btn activa" data-src="MAI.mp3">MAI (Principal)</button>
+          <button type="button" class="track-btn" data-src="reina pepiada.mp3">Canción 2</button>
+          <button type="button" class="track-btn" data-src="tiroteo.m4a">Canción 3</button>
+        </div>
+      </div>
+
+      <div class="panel-2d">
+        <h3>📸 7 Fotos de recuerdo</h3>
+        <div class="galeria-7">
+          <img src="imagen3.jpg" alt="Recuerdo 1" />
+          <img src="foto1.jpg" alt="Recuerdo 2" />
+          <img src="foto3.jpg" alt="Recuerdo 3" />
+          <img src="foto6.jpg" alt="Recuerdo 4" />
+          <img src="imagen4.jpg" alt="Recuerdo 5" />
+          <img src="imagen7.jpg" alt="Recuerdo 6" />
+          <img src="foto7.jpg" alt="Recuerdo 7" />
+        </div>
+      </div>
+
+      <div class="panel-2d">
+        <h3>🎬 3 Videos</h3>
+        <div class="videos-3">
+          <video src="dedicatoria1.mp4" controls playsinline preload="metadata"></video>
+          <video src="dedicatoria2.mp4" controls playsinline preload="metadata"></video>
+          <video src="dedicatoria3.mp4" controls playsinline preload="metadata"></video>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <audio id="musicaFondo" src="MAI.mp3" loop preload="auto"></audio>
+
+  <script src="index.js"></script>
+</body>
+</html>

@@ -1,0 +1,338 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #070812;
+  color: #ffffff;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+#particulasCanvas {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+
+#corazonesRafaga {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 90;
+}
+
+.corazon-rafaga {
+  position: absolute;
+  bottom: -40px;
+  opacity: 0;
+  animation: subirRafaga linear forwards;
+}
+
+@keyframes subirRafaga {
+  0% { transform: translateY(0) scale(0.75); opacity: 0; }
+  18% { opacity: 1; }
+  100% { transform: translateY(-110vh) scale(1.25); opacity: 0; }
+}
+
+.oculto {
+  display: none !important;
+}
+
+/* PANTALLA 1 */
+#pantalla1 {
+  position: relative;
+  z-index: 10;
+  width: min(92vw, 440px);
+  margin: auto;
+  margin-top: 50vh;
+  translate: 0 -50%;
+  text-align: center;
+  padding: 38px 28px;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 55px rgba(124, 92, 255, 0.25);
+  overflow: hidden;
+}
+
+.halo-portada {
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(circle, rgba(124, 92, 255, 0.28), transparent 65%);
+  animation: respirarHalo 4s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+@keyframes respirarHalo {
+  from { transform: scale(0.92); opacity: 0.65; }
+  to { transform: scale(1.12); opacity: 1; }
+}
+
+#pantalla1 h1 {
+  position: relative;
+  font-size: clamp(1.9rem, 5vw, 2.6rem);
+}
+
+#btnEmpezar {
+  position: relative;
+  margin-top: 22px;
+  padding: 14px 36px;
+  border: none;
+  border-radius: 999px;
+  background: #7c5cff;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#btnEmpezar:hover {
+  background: #6a48f5;
+  transform: scale(1.05);
+}
+
+.salir {
+  animation: fadeOut 0.4s ease forwards;
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; transform: scale(1); }
+  to { opacity: 0; transform: scale(0.92); }
+}
+
+/* PANTALLA 2: HORIZONTAL EN MÓVIL + 3D */
+#pantalla2 {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+}
+
+.barra-superior {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  z-index: 50;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.barra-superior button,
+#btnRegresar {
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(35, 6, 14, 0.78);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+}
+
+#btnRazones {
+  background: linear-gradient(135deg, #ff2a55, #b80d3a);
+  margin-left: auto;
+}
+
+.escena-3d {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100vh;
+  transform: translate(-50%, -50%);
+  perspective: 1300px;
+  touch-action: none;
+  overflow: hidden;
+}
+
+/* Fuerza vista horizontal cuando el teléfono está en vertical */
+@media (orientation: portrait) {
+  body.forzar-horizontal .escena-3d {
+    width: 100vh;
+    height: 100vw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+}
+
+.camara-3d,
+.orbita-3d {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* Corazón 3D gigante central */
+.corazon-3d-wrap {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: 185px;
+  height: 170px;
+  transform-style: preserve-3d;
+  pointer-events: none;
+  z-index: 20;
+}
+
+.corazon-3d-pivot {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: latidoCorazon 1.3s ease-in-out infinite;
+}
+
+@keyframes latidoCorazon {
+  0%, 100% { scale: 1; }
+  35% { scale: 1.12; }
+  65% { scale: 0.97; }
+}
+
+.corazon-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: #ff1e4d;
+  filter: drop-shadow(0 0 28px rgba(255, 42, 85, 0.85));
+}
+
+.capa-1 { transform: translateZ(24px); fill: #ff3b66; }
+.capa-2 { transform: translateZ(8px); fill: #e11642; }
+.capa-3 { transform: translateZ(-8px); fill: #b50c32; }
+.capa-4 { transform: translateZ(-24px); fill: #7e0622; }
+
+.item-3d {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.6);
+  will-change: transform, opacity;
+}
+
+.texto-3d {
+  padding: 10px 18px;
+  background: rgba(120, 10, 35, 0.65);
+  border: 1px solid rgba(255, 175, 195, 0.45);
+  backdrop-filter: blur(8px);
+  font-weight: 800;
+  font-size: 16px;
+  white-space: nowrap;
+}
+
+.media-3d {
+  width: 138px;
+  height: 175px;
+  background: rgba(20, 4, 10, 0.8);
+  border: 1px solid rgba(255, 140, 165, 0.35);
+}
+
+.media-3d img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* APARTADO 2D */
+.razones-2d {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: radial-gradient(circle at top, #3b0918, #0e0409 75%);
+  overflow-y: auto;
+  padding: 18px;
+}
+
+.razones-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.razones-grid {
+  display: grid;
+  gap: 16px;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.panel-2d {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 160, 180, 0.25);
+  border-radius: 18px;
+  padding: 16px;
+}
+
+.panel-2d h3 {
+  margin-bottom: 12px;
+}
+
+.lista-canciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.track-btn {
+  padding: 10px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 180, 195, 0.35);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.track-btn.activa {
+  background: #ff2a55;
+  border-color: #ff9ab0;
+}
+
+.galeria-7 {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 10px;
+}
+
+.galeria-7 img {
+  width: 100%;
+  height: 140px;
+  object-fit: cover;
+  border-radius: 12px;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.videos-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.videos-3 video {
+  width: 100%;
+  border-radius: 12px;
+  background: #000;
+}
